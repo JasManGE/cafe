@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拿铁咖啡 · 标准操作规程 | 精品咖啡 SOP</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e7dcd2;  /* 暖灰底 */
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* 主卡片 – 模拟印刷版SOP手册 */
+        .sop-card {
+            max-width: 1300px;
+            width: 100%;
+            background: #fefcf7;
+            border-radius: 3rem 3rem 2.5rem 2.5rem;
+            box-shadow: 0 30px 45px -20px #3f2e24, 0 10px 20px -5px rgba(0,0,0,0.2), inset 0 1px 4px #fffcf5;
+            padding: 2.8rem 2.5rem;
+            border: 1px solid #e1cfbd;
+        }
+
+        /* 页眉 – 标题区 */
+        .sop-header {
+            border-bottom: 4px solid #b48c6f;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .sop-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #321f15;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .sop-header h1 span {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #8a6a53;
+            margin-top: 0.4rem;
+            letter-spacing: 0.4px;
+        }
+
+        .badge {
+            background: #2e1b12;
+            color: #f2dac8;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 1px solid #c6a68b;
+            box-shadow: 0 6px 0 #130c08;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 术语表 – 三个核心工具 */
+        .glossary {
+            background: #f2e6dc;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            margin-bottom: 2.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #dbbc9f;
+            box-shadow: inset 0 0 0 2px #fcf5ed;
+        }
+
+        .glossary-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.3rem;
+            background: #fffbf5;
+            padding: 0.5rem 1.5rem 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid #b48663;
+            box-shadow: 0 4px 0 #7a5d48;
+        }
+
+        .glossary-item i {
+            color: #b45f2e;
+            font-size: 1.8rem;
+            width: 2rem;
+            text-align: center;
+        }
+
+        .glossary-item strong {
+            color: #2b1a10;
+            margin-right: 0.4rem;
+        }
+
+        /* 三列布局：准备/验证/警告 */
+        .info-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            gap: 1.8rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .info-box {
+            background: #f9f2ea;
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #dbbca2;
+            box-shadow: 0 8px 0 #886b54, inset 0 2px 6px #fef2e3;
+        }
+
+        .info-box h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: #3c2a1e;
+            border-left: 10px solid #b26b3f;
+            padding-left: 1rem;
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box li {
+            margin-bottom: 0.8rem;
+            font-size: 1.15rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: baseline;
+        }
+
+        .info-box li i {
+            color: #ac6d45;
+            width: 1.6rem;
+            font-size: 1.2rem;
+        }
+
+        /* 安全提示特殊样式 */
+        .safety-box {
+            background: #fee9db;
+            border: 3px solid #c24f1a;
+            box-shadow: 0 10px 0 #7b3f1b, inset 0 0 0 3px #ffe2cf;
+        }
+
+        .safety-box h2 {
+            color: #a13b0b;
+            border-left-color: #c24f1a;
+        }
+
+        .warning-message {
+            background: #fff1e0;
+            border-radius: 1.5rem;
+            padding: 1.4rem;
+            font-weight: 600;
+            border: 2px dashed #b64a1a;
+            font-size: 1.2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .warning-message i {
+            font-size: 2.5rem;
+            color: #c6320c;
+        }
+
+        /* 步骤区 – 核心程序 */
+        .procedure-section {
+            background: #f9f0e7;
+            border-radius: 2.8rem;
+            padding: 2rem 2.2rem;
+            border: 1px solid #dabaa0;
+            box-shadow: inset 0 2px 10px #faeada;
+        }
+
+        .procedure-section h2 {
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #3d281b;
+            margin-bottom: 1.8rem;
+        }
+
+        .procedure-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+        }
+
+        .step-item {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.4rem 1.2rem 1.2rem 1.2rem;
+            box-shadow: 0 6px 0 #af8b70, 0 8px 16px rgba(0,0,0,0.1);
+            border: 1px solid #dbb99b;
+            counter-increment: step-counter;
+            transition: 0.1s ease;
+        }
+
+        .step-item:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 0 #8b5f42, 0 12px 20px rgba(0,0,0,0.15);
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #39261c;
+            color: #fadcc6;
+            font-weight: 800;
+            font-size: 1.2rem;
+            width: 2.2rem;
+            height: 2.2rem;
+            text-align: center;
+            line-height: 2.2rem;
+            border-radius: 60%;
+            margin-right: 0.7rem;
+            box-shadow: 0 3px 0 #1e130e;
+        }
+
+        .step-item strong {
+            font-size: 1.3rem;
+            color: #4f311e;
+        }
+
+        .step-desc {
+            margin-top: 0.7rem;
+            color: #2f1f15;
+            font-size: 1rem;
+            padding-left: 0.3rem;
+            border-left: 3px solid #c48b62;
+            padding-left: 0.8rem;
+        }
+
+        .param-badge {
+            background: #e7d2c0;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #3b271b;
+            display: inline-block;
+            margin-top: 0.4rem;
+            border: 1px solid #ad8264;
+        }
+
+        /* 验证区扩展 + 脚注 */
+        .verification-foot {
+            margin-top: 2.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: #e7d5c4;
+            border-radius: 2rem;
+            padding: 1.8rem 2rem;
+            align-items: center;
+        }
+
+        .verification-list {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .verification-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.15rem;
+            background: #fffaf3;
+            padding: 0.6rem 1.8rem 0.6rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #a67858;
+        }
+
+        .verification-list i {
+            color: #2e7d32;
+            font-size: 1.6rem;
+        }
+
+        .coffee-icon {
+            font-size: 3rem;
+            color: #6b3f22;
+            filter: drop-shadow(2px 6px 0 #e1b590);
+        }
+
+        hr {
+            border: none;
+            border-top: 3px dotted #b48c72;
+            margin: 2rem 0 0.5rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .info-panel { grid-template-columns: 1fr; }
+            .procedure-grid { grid-template-columns: 1fr; }
+            .branches { grid-template-columns: 1fr; }
+            .glossary { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sop-card">
+        <!-- 头部：标题 + 文档标识 -->
+        <div class="sop-header">
+            <h1>
+                拿铁咖啡制作标准操作规程
+                <span>Standard Procedure for Caffè Latte Preparation</span>
+            </h1>
+            <div class="badge">
+                <i class="fas fa-mug-hot" style="margin-right: 8px;"></i> 精品咖啡 · 技术文档
+            </div>
+        </div>
+
+        <!-- 第一部分：术语表 (3核心工具) -->
+        <div class="glossary">
+            <div class="glossary-item"><i class="fas fa-filter"></i> <strong>Portafilter</strong> 咖啡手柄</div>
+            <div class="glossary-item"><i class="fas fa-weight-hanging"></i> <strong>Tamper</strong> 压粉器</div>
+            <div class="glossary-item"><i class="fas fa-wind"></i> <strong>Steam Wand</strong> 蒸汽棒</div>
+            <div style="font-size: 1.1rem; color: #4e3a2b;"><i class="fas fa-tag"></i> 术语统一 · 全程一致</div>
+        </div>
+
+        <!-- 第二部分：准备 + 验证 + 安全警告 (三列) -->
+        <div class="info-panel">
+            <!-- Prerequisites 操作前准备 -->
+            <div class="info-box">
+                <h2><i class="fas fa-clipboard-check"></i> 操作前准备</h2>
+                <ul>
+                    <li><i class="fas fa-water"></i> 水箱水位已达到指示线</li>
+                    <li><i class="fas fa-temperature-high"></i> 咖啡机已预热，待用状态</li>
+                    <li><i class="fas fa-seedling"></i> 磨豆机料斗内装有新鲜咖啡豆</li>
+                    <li><i class="fas fa-jug"></i> 干净的拉花缸备用</li>
+                </ul>
+            </div>
+
+            <!-- Verification 操作验证（放中间） -->
+            <div class="info-box">
+                <h2><i class="fas fa-check-double"></i> 操作验证</h2>
+                <ul>
+                    <li><i class="fas fa-coffee"></i> 浓缩咖啡: 30ml, 丰富红棕色油脂</li>
+                    <li><i class="fas fa-glass-whiskey"></i> 奶泡: 细腻无大气泡, 60–65°C</li>
+                    <li><i class="fas fa-layer-group"></i> 成品: 清晰分层, 口感均衡</li>
+                </ul>
+            </div>
+
+            <!-- Safety Notice (安全第一) 突出显示 -->
+            <div class="info-box safety-box">
+                <h2><i class="fas fa-exclamation-triangle"></i> 安全提示 · 必读</h2>
+                <div class="warning-message">
+                    <i class="fas fa-fire"></i>
+                    <span><strong>注意：</strong> 蒸汽棒在使用中及使用后温度极高。<br>使用前务必排放冷凝水，避免皮肤直接接触。</span>
+                </div>
+                <!-- 小字：位置在动作之前 -->
+                <p style="margin-top: 1rem; background: #f8e3d4; padding: 0.5rem; border-radius: 20px; font-size: 0.95rem;">
+                    <i class="fas fa-hand-point-right"></i> 警告位于打奶泡步骤之前（见步骤8）
+                </p>
+            </div>
+        </div>
+
+        <!-- 第三部分：详细程序 PROCEDURE (12步) 分三列 -->
+        <div class="procedure-section">
+            <h2><i class="fas fa-list-ol" style="color: #8b5a3c;"></i> 操作步骤 · 精确量化</h2>
+            <div class="procedure-grid">
+                <!-- 步骤1-4 第一列 -->
+                <div class="step-item">
+                    <span class="step-number">1</span> <strong>检查/补水</strong>
+                    <div class="step-desc">水箱水位如低于最低刻度线，补充水至满位。</div>
+                    <span class="param-badge"><i class="far fa-eye"></i> 目测刻度</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">2</span> <strong>称豆 · 研磨</strong>
+                    <div class="step-desc">称取18–20克新鲜豆，研磨至细盐状粗细。</div>
+                    <span class="param-badge">18–20g / 细盐状</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">3</span> <strong>装粉</strong>
+                    <div class="step-desc">将咖啡粉倒入咖啡手柄中，布粉均匀。</div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">4</span> <strong>压粉</strong>
+                    <div class="step-desc">用压粉器压实，施加15–20公斤压力，粉面平整。</div>
+                    <span class="param-badge">15–20 kg 压力</span>
+                </div>
+                
+                <!-- 步骤5-8 第二列 -->
+                <div class="step-item">
+                    <span class="step-number">5</span> <strong>锁定手柄</strong>
+                    <div class="step-desc">将手柄锁紧至咖啡机冲泡头上。</div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">6</span> <strong>萃取</strong>
+                    <div class="step-desc">按下双杯萃取按钮，萃取30ml浓缩咖啡。</div>
+                    <span class="param-badge">25–30秒 / 30ml</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">7</span> <strong>排放蒸汽</strong>
+                    <div class="step-desc">使用蒸汽棒前，先排放少量蒸汽清除冷凝水。</div>
+                    <span class="param-badge"><i class="fas fa-shield-alt"></i> 安全动作</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">8</span> <strong>插入蒸汽棒</strong>
+                    <div class="step-desc">将蒸汽棒头插入牛奶液面下适当深度。</div>
+                </div>
+
+                <!-- 步骤9-12 第三列 -->
+                <div class="step-item">
+                    <span class="step-number">9</span> <strong>打发奶泡</strong>
+                    <div class="step-desc">打发牛奶至细腻微泡，手感烫手停止。</div>
+                    <span class="param-badge">60–65°C</span>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">10</span> <strong>轻摇融合</strong>
+                    <div class="step-desc">轻摇拉花缸，使奶泡与牛奶充分融合。</div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">11</span> <strong>注入咖啡</strong>
+                    <div class="step-desc">将打发好的牛奶缓慢注入浓缩咖啡中。</div>
+                </div>
+                <div class="step-item">
+                    <span class="step-number">12</span> <strong>形成分层</strong>
+                    <div class="step-desc">缓慢注入形成清晰的分层效果。</div>
+                    <span class="param-badge">拿铁艺术</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 验证区加强 + 一致性声明 -->
+        <div class="verification-foot">
+            <ul class="verification-list">
+                <li><i class="fas fa-check-circle"></i> 浓缩30ml · 黄金油脂</li>
+                <li><i class="fas fa-check-circle"></i> 奶泡 60–65°C · 微泡</li>
+                <li><i class="fas fa-check-circle"></i> 成品分层 · 口感标准</li>
+            </ul>
+            <div class="coffee-icon">
+                <i class="fas fa-mug-hot"></i>
+            </div>
+        </div>
+
+        <!-- 脚注：5C原则小贴 -->
+        <hr>
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; color: #5f4b3a; font-size: 0.95rem;">
+            <span><i class="fas fa-check-circle" style="color: #3f7040;"></i> Direct 祈使句</span>
+            <span><i class="fas fa-ruler-combined"></i> Quantitative 量化</span>
+            <span><i class="fas fa-sitemap"></i> Structured 三段式</span>
+            <span><i class="fas fa-skull-crosswalk"></i> Safety First 前置警告</span>
+            <span><i class="fas fa-sync-alt"></i> Consistent 术语统一</span>
+            <span><i class="fas fa-trash-alt"></i> 无赘词 “棒极了/搞定” 已删除</span>
+        </div>
+        <div style="text-align: right; margin-top: 1rem; color: #b18b70; font-weight: 300;">
+            《技术文档翻译与写作》· 从感性叙述到理性指令
+        </div>
+    </div>
+</body>
+</html>
